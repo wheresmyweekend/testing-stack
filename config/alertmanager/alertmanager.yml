@@ -1,0 +1,10 @@
+global: {}
+receivers:
+- name: 'null'
+route:
+  group_by:
+  - alertname
+  group_interval: 10s
+  group_wait: 10s
+  receiver: 'null'
+  repeat_interval: 1h

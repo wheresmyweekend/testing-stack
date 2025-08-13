@@ -1,0 +1,27 @@
+# Data directories (persistent storage)
+data/
+
+# Export directories (test results and reports)
+exports/
+
+# Python dependencies (downloaded during setup)
+python-deps/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log

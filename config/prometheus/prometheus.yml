@@ -1,0 +1,63 @@
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - alertmanager:9093
+global:
+  evaluation_interval: 15s
+  scrape_interval: 15s
+rule_files:
+- rules/*.yml
+scrape_configs:
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - localhost:9090
+- job_name: blackbox-ping
+  metrics_path: /probe
+  params:
+    module:
+    - icmp
+  relabel_configs:
+  - source_labels:
+    - __address__
+    target_label: __param_target
+  - source_labels:
+    - __param_target
+    target_label: instance
+  - replacement: blackbox-exporter:9115
+    target_label: __address__
+  scrape_interval: 30s
+  static_configs:
+  - targets:
+    - 192.168.1.1
+    - 192.168.1.2
+    - 192.168.1.10
+    - 192.168.1.11
+    - 8.8.8.8
+    - 1.1.1.1
+- job_name: snmp-bandwidth
+  metrics_path: /snmp
+  params:
+    auth:
+    - public
+    module:
+    - if_mib
+  relabel_configs:
+  - source_labels:
+    - __address__
+    target_label: __param_target
+  - source_labels:
+    - __param_target
+    target_label: instance
+  - replacement: snmp-exporter:9116
+    target_label: __address__
+  scrape_interval: 60s
+  static_configs:
+  - targets:
+    - 192.168.1.1
+    - 192.168.1.2
+    - 192.168.1.10
+    - 192.168.1.11
+    - 8.8.8.8
+    - 1.1.1.1
